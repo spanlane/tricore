@@ -8,19 +8,13 @@
 //! - Embedded host plugins such as SketchUp C SDK overlays
 //! - Standalone and headless simulation, test, and render pipelines
 
-pub mod batch2d;
-pub mod camera;
-pub mod handles;
-pub mod math;
-pub mod pipelines;
-pub mod readback;
-pub mod renderer;
-pub mod scene3d;
-pub mod targets;
+pub use graphics_core;
+pub use graphics_core::{
+    batch2d, glam, handles, math, pipelines, readback, renderer, targets, wgpu,
+};
 
-// Re-export glam and wgpu for convenient math and GPU type identity across ecosystem
-pub use glam;
-pub use wgpu;
+pub mod camera;
+pub mod scene3d;
 
 // Flat re-exports for high-frequency ergonomics
 pub use batch2d::*;

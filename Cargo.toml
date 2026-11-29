@@ -12,12 +12,9 @@ categories = ["rendering::graphics-api", "graphics"]
 autotests = false
 
 [dependencies]
-wgpu = "30"
+graphics-core = { path = "../graphics-core", version = "0.1.0" }
 bytemuck = { version = "1", features = ["derive"] }
 glam = "0.29"
-
-[dev-dependencies]
-pollster = "0.4"
 
 [[test]]
 name = "integration"

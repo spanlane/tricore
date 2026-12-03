@@ -4,15 +4,18 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/techton7/tricore"
+homepage = "https://github.com/techton7/tricore"
+documentation = "https://docs.rs/tricore"
 authors = ["GoCoder <gocoder7@gmail.com>"]
 description = "Pure Rust, host-agnostic WGPU graphics runtime with first-class offscreen rendering, 2D batching, and 3D scene core."
 readme = "README.md"
 keywords = ["wgpu", "graphics", "renderer", "viewport", "offscreen"]
 categories = ["rendering::graphics-api", "graphics"]
+exclude = [".github/**", "release-plz.toml"]
 autotests = false
 
 [dependencies]
-graphics-core = { path = "../graphics-core", version = "0.1.0" }
+graphics-core = "0.1.0"
 bytemuck = { version = "1", features = ["derive"] }
 glam = "0.29"
 

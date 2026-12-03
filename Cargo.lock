@@ -242,6 +242,8 @@ dependencies = [
 [[package]]
 name = "graphics-core"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b19874ca4186a95f7fba43408b22d517f72a74b9de8637010eb85b47e899250"
 dependencies = [
  "bytemuck",
  "glam",

@@ -5,7 +5,7 @@
 //!
 //! `tricore` provides the reusable graphics engine foundations for:
 //! - Dioxus applications via the `trioxus` facade
-//! - Embedded host plugins such as SketchUp C SDK overlays
+//! - Embedded native/CAD host plugins and C/C++ viewport overlays
 //! - Standalone and headless simulation, test, and render pipelines
 
 pub use graphics_core;

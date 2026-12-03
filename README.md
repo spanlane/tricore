@@ -1,51 +1,59 @@
-<div align="center">
-  <img src="assets/icon.svg" alt="tricore logo" width="160" height="160" />
-  <h1>tricore</h1>
-  <p><strong>Host-agnostic WGPU render core for <code>trioxus</code>, offscreen plugin hosts, and headless Rust pipelines.</strong></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/techton7/tricore/main/assets/icon.svg" alt="tricore logo" width="160" height="160" />
+</p>
 
-  <p>
-    <a href="https://crates.io/crates/tricore"><img src="https://img.shields.io/crates/v/tricore.svg" alt="Crates.io" /></a>
-    <a href="https://docs.rs/tricore"><img src="https://docs.rs/tricore/badge.svg" alt="Docs.rs" /></a>
-    <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%2FApache--2.0-blue.svg" alt="License" /></a>
-  </p>
-</div>
+<h1 align="center">tricore</h1>
+
+<p align="center">
+  <strong>Host-agnostic WGPU 3D graphics core for any Rust UI/graphics framework, offscreen plugin hosts, and headless pipelines.</strong>
+</p>
+
+<p align="center">
+  <a href="https://crates.io/crates/tricore"><img src="https://img.shields.io/crates/v/tricore.svg" alt="Crates.io" /></a>
+  <a href="https://docs.rs/tricore"><img src="https://docs.rs/tricore/badge.svg" alt="docs.rs" /></a>
+  <a href="https://github.com/techton7/tricore/blob/main/LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License" /></a>
+</p>
 
 ---
 
-> **Status:** early-stage crate. The current release establishes the shared crate boundary and foundational types. The renderer surface and API are expected to evolve as `trioxus` and other hosts adopt the core.
+> **Status:** Early-stage crate. The current release establishes the shared crate boundary and foundational types. The renderer surface and API are expected to evolve as `trioxus` and other hosts adopt the core.
 
-## What `tricore` is
+## What `tricore` Is
 
-`tricore` is the shared graphics core extracted so renderer code does not have to live permanently inside a single host integration crate.
+`tricore` is a host-agnostic WGPU graphics runtime built on top of [`graphics-core`](https://github.com/techton7/graphics-core). It separates reusable rendering primitives from UI and host-integration crates.
 
-It is intended to support:
+It is designed to support:
 
-- `trioxus`, as the Dioxus-facing canvas and embedding facade
-- offscreen/plugin hosts such as SketchUp-style overlay integrations
-- headless render, test, and tooling pipelines
+- Any Rust UI, GUI, or graphics framework via shared `wgpu::Device`/`wgpu::Queue` adoption or offscreen render targets (e.g., Dioxus via [`trioxus`](https://github.com/techton7/trioxus), `winit`, `egui`, or custom host shells)
+- Embedded native/CAD host plugins and C/C++ viewport overlays
+- Standalone and headless render, simulation, and testing pipelines
 
-`tricore` intentionally does **not** own UI mounting, DOM integration, Blitz widget policy, or host/plugin lifecycle code.
+`tricore` intentionally does **not** own UI mounting, DOM integration, widget policy, or host/plugin lifecycle code.
 
-## What is available today
+## Modules & `graphics-core` Foundation
 
-The current crate provides foundational building blocks:
+`tricore` re-exports [`graphics-core`](https://github.com/techton7/graphics-core) (`graphics_core`, `wgpu`, `glam`, and its core modules) and extends it with 3D camera and scene primitives:
 
-| Module | Current role |
-|---|---|
-| `renderer` | Shared `GpuContext` for adopted or headless `wgpu::Device` / `wgpu::Queue` ownership |
-| `targets` | Render target dimensions plus offscreen color/depth target allocation |
-| `readback` | CPU readback staging buffers for color and depth textures |
-| `camera` | 2D, 3D, and raw-matrix camera definitions |
-| `math` | Host-neutral viewport math such as `viewport_to_world_2d`, `world_to_viewport_2d`, and `viewport_to_ray` |
-| `handles` | Renderer-owned camera and numeric buffer handles |
-| `batch2d` | Data structures for lines, cubic beziers, grids, and proxy quads |
-| `scene3d` | Foundational mesh, material, and transform data structures |
+| Module | Source | Role |
+|---|---|---|
+| `renderer` | `graphics-core` | Shared `GpuContext` for adopted or headless `wgpu::Device` / `wgpu::Queue` ownership |
+| `targets` | `graphics-core` | Render target dimensions and offscreen color/depth target allocation |
+| `readback` | `graphics-core` | GPU-to-CPU readback staging buffers for color and depth textures |
+| `math` | `graphics-core` | Host-neutral viewport math (`ViewportRect`, `Ray3D`, `viewport_to_world_2d`, `world_to_viewport_2d`) |
+| `handles` | `graphics-core` | Lightweight camera and float buffer handle state |
+| `batch2d` | `graphics-core` | GPU instance layouts for 2D lines, cubic Beziers, grids, and proxy quads |
+| `pipelines` | `graphics-core` | Reusable WGPU pipelines (`DynamicGpuBuffer`, `alpha_blit`, `composite_finalize`, `gizmo2d`, `preview3d`) |
+| `camera` | `tricore` | 2D, 3D, and raw-matrix camera definitions |
+| `scene3d` | `tricore` | Foundational mesh, material, and transform data structures (`Mesh3D`) |
 
-These are **foundations**, not a feature-complete scene engine yet.
+## Quick Start
 
-## Example
+Add `tricore` to your `Cargo.toml`:
 
-This example uses only APIs that exist in the current crate surface:
+```toml
+[dependencies]
+tricore = "0.1"
+```
 
 ```rust
 use tricore::{
@@ -67,41 +75,21 @@ fn main() {
     );
 
     let cube = Mesh3D::unit_cube();
-
     assert_eq!(cube.indices.len(), 36);
     println!("Viewport center maps to {world_pt:?}");
 }
 ```
 
-## Design goals
+## Relationship to Sibling Crates
 
-- Keep the core host-agnostic.
-- Treat offscreen rendering as a first-class path, not an afterthought.
-- Keep viewport-space math in the core and host-specific screen mapping in facade crates.
-- Provide reusable building blocks for both 2D batch-heavy and 3D scene workloads.
-- Stay compatible with higher-level facades such as `trioxus` without becoming a UI crate itself.
-
-## Not the goal of this crate
-
-At this stage, `tricore` is **not** trying to be:
-
-- a Dioxus UI library
-- a SketchUp plugin framework
-- a stable 1.0 renderer API
-- a Three.js compatibility layer
-- a claim of complete rendering feature coverage
-
-## Relationship to sibling crates
-
-- `tricore` owns host-agnostic graphics and math primitives.
-- `trioxus` should consume `tricore` to provide Dioxus-facing canvas and embedding APIs.
-- Motion ergonomics belong in higher-level motion crates, not in `tricore` itself.
+- [`graphics-core`](https://github.com/techton7/graphics-core): Low-level WGPU substrate, offscreen targets, readback, and reusable pipelines.
+- [`trioxus`](https://github.com/techton7/trioxus): Dioxus-facing canvas and embedding facade consuming `tricore`.
 
 ## License
 
-Licensed under either of:
+Dual-licensed under either of:
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
-- MIT License ([LICENSE-MIT](LICENSE-MIT))
+- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/techton7/tricore/blob/main/LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT License ([LICENSE-MIT](https://github.com/techton7/tricore/blob/main/LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
 
 at your option.

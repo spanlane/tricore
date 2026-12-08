@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/techton7/tricore/main/assets/icon.svg" alt="tricore logo" width="160" height="160" />
+  <img src="https://raw.githubusercontent.com/spanlane/tricore/main/assets/icon.svg" alt="tricore logo" width="160" height="160" />
 </p>
 
 <h1 align="center">tricore</h1>
@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://crates.io/crates/tricore"><img src="https://img.shields.io/crates/v/tricore.svg" alt="Crates.io" /></a>
   <a href="https://docs.rs/tricore"><img src="https://docs.rs/tricore/badge.svg" alt="docs.rs" /></a>
-  <a href="https://github.com/techton7/tricore/blob/main/LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License" /></a>
+  <a href="https://github.com/spanlane/tricore/blob/main/LICENSE-MIT"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License" /></a>
 </p>
 
 ---
@@ -20,11 +20,11 @@
 
 ## What `tricore` Is
 
-`tricore` is a host-agnostic WGPU graphics runtime built on top of [`graphics-core`](https://github.com/techton7/graphics-core). It separates reusable rendering primitives from UI and host-integration crates.
+`tricore` is a host-agnostic WGPU graphics runtime built on top of [`graphics-core`](https://github.com/spanlane/graphics-core). It separates reusable rendering primitives from UI and host-integration crates.
 
 It is designed to support:
 
-- Any Rust UI, GUI, or graphics framework via shared `wgpu::Device`/`wgpu::Queue` adoption or offscreen render targets (e.g., Dioxus via [`trioxus`](https://github.com/techton7/trioxus), `winit`, `egui`, or custom host shells)
+- Any Rust UI, GUI, or graphics framework via shared `wgpu::Device`/`wgpu::Queue` adoption or offscreen render targets (e.g., Dioxus via [`trioxus`](https://github.com/spanlane/trioxus), `winit`, `egui`, or custom host shells)
 - Embedded native/CAD host plugins and C/C++ viewport overlays
 - Standalone and headless render, simulation, and testing pipelines
 
@@ -32,7 +32,7 @@ It is designed to support:
 
 ## Modules & `graphics-core` Foundation
 
-`tricore` re-exports [`graphics-core`](https://github.com/techton7/graphics-core) (`graphics_core`, `wgpu`, `glam`, and its core modules) and extends it with 3D camera and scene primitives:
+`tricore` re-exports [`graphics-core`](https://github.com/spanlane/graphics-core) (`graphics_core`, `wgpu`, `glam`, and its core modules) and extends it with 3D camera and scene primitives:
 
 | Module | Source | Role |
 |---|---|---|
@@ -82,14 +82,14 @@ fn main() {
 
 ## Relationship to Sibling Crates
 
-- [`graphics-core`](https://github.com/techton7/graphics-core): Low-level WGPU substrate, offscreen targets, readback, and reusable pipelines.
-- [`trioxus`](https://github.com/techton7/trioxus): Dioxus-facing canvas and embedding facade consuming `tricore`.
+- [`graphics-core`](https://github.com/spanlane/graphics-core): Low-level WGPU substrate, offscreen targets, readback, and reusable pipelines.
+- [`trioxus`](https://github.com/spanlane/trioxus): Dioxus-facing canvas and embedding facade consuming `tricore`.
 
 ## License
 
 Dual-licensed under either of:
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/techton7/tricore/blob/main/LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
-- MIT License ([LICENSE-MIT](https://github.com/techton7/tricore/blob/main/LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
+- Apache License, Version 2.0 ([LICENSE-APACHE](https://github.com/spanlane/tricore/blob/main/LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT License ([LICENSE-MIT](https://github.com/spanlane/tricore/blob/main/LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
 
 at your option.

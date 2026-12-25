@@ -1,13 +1,13 @@
 [package]
 name = "tricore"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/spanlane/tricore"
 homepage = "https://github.com/spanlane/tricore"
 documentation = "https://docs.rs/tricore"
 authors = ["GoCoder <gocoder7@gmail.com>"]
-description = "Pure Rust, host-agnostic WGPU graphics runtime with first-class offscreen rendering, 2D batching, and 3D scene core."
+description = "Pure Rust, host-agnostic WGPU graphics runtime with retained 3D scene arena, sector RTE, PBR, CSM, and hybrid GPU/CPU picking."
 readme = "README.md"
 keywords = ["wgpu", "graphics", "renderer", "viewport", "offscreen"]
 categories = ["rendering::graphics-api", "graphics"]
@@ -15,13 +15,39 @@ exclude = [".github/**", "release-plz.toml"]
 autotests = false
 
 [dependencies]
-graphics-core = "0.1.0"
+graphics-core = "0.2.0"
+tricore-types = { version = "0.1.0", features = ["bytemuck", "glam"] }
 bytemuck = { version = "1", features = ["derive"] }
 glam = "0.29"
+rstar = "0.12"
+
+[dev-dependencies]
+naga = { version = "30", features = ["wgsl-in", "glsl-out"] }
+pollster = "0.4"
 
 [[test]]
 name = "integration"
 path = "tests/integration.rs"
 
+[patch.crates-io]
+graphics-core = { path = "../graphics-core" }
+tricore-types = { path = "../tricore-types" }
+
+[profile.dev]
+debug = "line-tables-only"
+
 [profile.dev.package."*"]
+debug = false
+
+[profile.dev.package.wgpu-core]
+opt-level = 3
+[profile.dev.package.wgpu-hal]
+opt-level = 3
+[profile.dev.package.naga]
+opt-level = 3
+[profile.dev.package.glam]
+opt-level = 3
+[profile.dev.package.rstar]
+opt-level = 3
+[profile.dev.package.bytemuck]
 opt-level = 3

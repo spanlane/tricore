@@ -14,7 +14,7 @@ pub use view_builder::{SceneRenderer, ViewBuilder, ViewRenderTarget, project_wor
 
 /// Canonical 8-phase execution order locked in D1.
 ///
-/// Downstream engines (such as `graphics-3d`) register extension passes into any phase without
+/// Downstream 3D/CAD engines register extension passes into any phase without
 /// forking `tricore`.
 #[repr(u8)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -70,7 +70,7 @@ pub struct PhasePassContext<'a> {
     pub scene: &'a SceneWorld,
 }
 
-/// Extension renderer trait allowing downstream crates (`graphics-3d`) to plug custom passes
+/// Extension renderer trait allowing downstream renderer crates to plug custom passes
 /// (section caps, wide B-Rep edges, CAD pick subpasses, gizmos, tonemap/UI) into [`ViewBuilder`].
 pub trait DrawPhaseRenderer: SceneSendSync {
     fn phase(&self) -> DrawPhase;

@@ -230,7 +230,7 @@ impl WebGl2LayoutBudget {
     }
 }
 
-/// Shared 4-tier bind-group layouts exposed so downstream `graphics-3d` passes bind `@group(0)`
+/// Shared 4-tier bind-group layouts exposed so downstream 3D/CAD extension passes bind `@group(0)`
 /// read-only and plug CAD/OIT state into `@group(1)` without slot collisions.
 pub struct PbrBindGroupLayouts {
     pub view_global_bgl: wgpu::BindGroupLayout,

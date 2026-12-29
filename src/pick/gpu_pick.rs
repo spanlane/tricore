@@ -35,7 +35,7 @@ pub struct PickViewUniform {
 
 const _: () = assert!(std::mem::size_of::<PickViewUniform>() == 80);
 
-/// Borrowed GPU resources exposed to downstream [`PickCapHook`] implementations (e.g. `graphics-3d`
+/// Borrowed GPU resources exposed to downstream [`PickCapHook`] implementations (e.g. a
 /// mirrored `16x16` depth-stencil section-cap subpass inside `PickPass`).
 pub struct PickPassResources<'a> {
     pub color_view: &'a wgpu::TextureView,
@@ -48,7 +48,7 @@ pub struct PickPassResources<'a> {
     pub pick_bind_group: &'a wgpu::BindGroup,
 }
 
-/// Extension hook allowing downstream `graphics-3d` to execute its mirrored `16x16` depth-stencil
+/// Extension hook allowing downstream renderers to execute a mirrored `16x16` depth-stencil
 /// section-cap subpass before `GpuIdPickBackend`'s opaque mesh pick pass.
 pub trait PickCapHook {
     /// Encodes `StencilInit -> SectionCount -> PickCapFill -> SectionCapDepth` into `encoder`.

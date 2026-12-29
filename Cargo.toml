@@ -29,10 +29,6 @@ pollster = "0.4"
 name = "integration"
 path = "tests/integration.rs"
 
-[patch.crates-io]
-graphics-core = { path = "../graphics-core" }
-tricore-types = { path = "../tricore-types" }
-
 [profile.dev]
 debug = "line-tables-only"
 

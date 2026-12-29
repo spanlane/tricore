@@ -52,7 +52,7 @@ Add `tricore` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tricore = "0.1"
+tricore = "0.2"
 ```
 
 ```rust

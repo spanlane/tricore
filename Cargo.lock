@@ -251,6 +251,8 @@ dependencies = [
 [[package]]
 name = "graphics-core"
 version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0514cb4bbdeea6271baca75f7a45170eee50cbd0411afed212b79cd60985895b"
 dependencies = [
  "bytemuck",
  "glam",
@@ -868,6 +870,8 @@ dependencies = [
 [[package]]
 name = "tricore-types"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f5cfe524fff44dd5535380fce0a8fb6e4f0580dd800b3aadaf90d9bd909d70ca"
 dependencies = [
  "bytemuck",
  "glam",
